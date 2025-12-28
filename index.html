@@ -1,0 +1,405 @@
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Palace | The Standard</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="antialiased selection:bg-white selection:text-black">
+
+    <div class="noise-overlay"></div>
+
+    <!-- Custom Cursor -->
+    <div id="cursor">
+        <div class="cursor-dot"></div>
+        <div class="cursor-circle"></div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay">
+        <div class="flex flex-col items-center text-center">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="residences.html" class="mobile-nav-link">Residences</a>
+            <a href="concierge.html" class="mobile-nav-link">Concierge</a>
+            <a href="vision.html" class="mobile-nav-link">Vision</a>
+            <a href="inquire.html" class="mobile-nav-link">Inquire</a>
+        </div>
+        <div class="mobile-nav-footer text-center">
+            <span class="block text-neutral-500 text-xs uppercase tracking-widest mb-2">Real Palace</span>
+            <span class="block text-white text-sm">New York, NY</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-6 md:px-12 flex justify-between items-center   text-white" id="navbar">
+        <div class="logo-trigger cursor-pointer group">
+            <a href="index.html" class="font-bold tracking-tighter text-xl group-hover:opacity-70 transition-opacity duration-300">REAL PALACE.</a>
+        </div>
+        <div class="hidden md:flex gap-16 items-center">
+            <a href="residences.html" class="text-[10px] font-semibold tracking-[0.2em] uppercase hover:text-neutral-400 transition-colors">Residences</a>
+            <a href="concierge.html" class="text-[10px] font-semibold tracking-[0.2em] uppercase hover:text-neutral-400 transition-colors">Concierge</a>
+            <a href="vision.html" class="text-[10px] font-semibold tracking-[0.2em] uppercase hover:text-neutral-400 transition-colors">Vision</a>
+        </div>
+        <div class="flex items-center gap-6">
+            <a href="inquire.html" class="menu-btn group hidden md:flex items-center gap-3">
+                <span class="text-[10px] font-semibold tracking-[0.2em] uppercase group-hover:text-neutral-400 transition-colors">Inquire</span>
+                <div class="w-2 h-2 rounded-full bg-white group-hover:scale-150 transition-transform duration-300"></div>
+            </a>
+            
+            <!-- Hamburger Button (Mobile Only) -->
+            <div class="hamburger-btn md:hidden">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative w-full h-screen flex flex-col justify-center overflow-hidden">
+        <!-- Parallax Background -->
+        <div class="absolute inset-0 z-0 bg-neutral-900">
+            <img id="hero-img" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2600&auto=format&fit=crop" class="w-full h-full object-cover opacity-60" alt="Architecture">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#030303] via-transparent to-black/40"></div>
+        </div>
+
+        <div class="relative z-10 w-full px-6 md:px-12 pt-20">
+            <div class="max-w-screen-2xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+                <div class="col-span-12 md:col-span-8">
+                    <div class="overflow-hidden">
+                        <h1 class="hero-title serif text-7xl md:text-[8rem] lg:text-[10rem] leading-[0.85] tracking-tight text-white">
+                            Sanctuary<br>
+                            <span class="italic font-light opacity-80">In The Sky</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="col-span-12 md:col-span-4 flex flex-col justify-end pb-4">
+                    <div class="w-full h-px bg-white/20 mb-8 hero-line origin-left"></div>
+                    <p class="hero-desc text-neutral-300 font-light text-sm leading-relaxed max-w-sm ml-auto">
+                        A curated collection of hyper-luxury residences defining the new skyline. Uncompromising aesthetic, absolute privacy.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-12 left-6 md:left-12 z-20   animate-pulse">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-white">Scroll to Explore</span>
+        </div>
+    </header>
+
+    <!-- Marquee Transition -->
+    <div class="py-12 bg-[#030303] border-y border-white/5 relative z-20">
+        <div class="marquee-container">
+            <div class="marquee-content serif italic text-4xl text-neutral-700 opacity-50">
+                &nbsp;Reimagining Urban Living — Timeless Architecture — The Pinnacle of Design — Reimagining Urban Living — Timeless Architecture — The Pinnacle of Design —
+            </div>
+        </div>
+    </div>
+
+    <!-- The Collection Section -->
+    <section class="bg-[#030303] relative z-20 min-h-screen flex items-center py-24 list-wrapper overflow-hidden">
+        
+        <!-- Dynamic Backgrounds (Reveal on Hover) -->
+        <div class="absolute inset-0 z-0">
+            <div class="list-img-reveal" id="img-1"><img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2600&auto=format&fit=crop" alt=""></div>
+            <div class="list-img-reveal" id="img-2"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2670&auto=format&fit=crop" alt=""></div>
+            <div class="list-img-reveal" id="img-3"><img src="https://st.hzcdn.com/simgs/aaf19e3a0774043a_14-6334/_.jpg" alt=""></div>
+            <div class="list-img-reveal" id="img-4"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=2670&auto=format&fit=crop" alt=""></div>
+            <div class="list-img-reveal" id="img-5"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2670&auto=format&fit=crop" alt=""></div>
+            <div class="list-img-reveal" id="img-6"><img src="https://media.cnn.com/api/v1/images/stellar/prod/111-west-57th-street-quadplex-80-2-credit-to-hayes-davidson.jpg?q=w_2000,c_fill" alt=""></div>
+            <div class="absolute inset-0 bg-[#030303]/20 pointer-events-none"></div> <!-- Overlay for text contrast -->
+        </div>
+
+        <div class="relative z-10 w-full px-6 md:px-12 max-w-screen-2xl mx-auto">
+            
+            <div class="flex justify-between items-end mb-16 border-b border-white/10 pb-6">
+                <h2 class="text-xs font-semibold tracking-[0.3em] uppercase text-neutral-400">Available Units (03)</h2>
+                <a href="residences.html" class="hidden md:flex items-center gap-2 text-xs uppercase tracking-widest text-white hover:opacity-70 transition-opacity">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i> View Map
+                </a>
+            </div>
+
+            <!-- List Container -->
+            <div class="flex flex-col">
+                <!-- Row 1 -->
+                <a href="residences.html" class="residence-row group relative border-t border-white/20 py-10 transition-all duration-500 hover:pl-8 cursor-none" data-target="img-1">
+                    <div class="flex flex-col md:flex-row justify-between items-baseline gap-4 md:gap-0">
+                        <div class="flex items-baseline gap-8 md:gap-16">
+                            <span class="text-xs font-mono text-neutral-500 group-hover:text-white transition-colors">01</span>
+                            <div>
+                                <h3 class="serif text-4xl md:text-6xl text-white group-hover:italic transition-all duration-300">Penthouse A</h3>
+                                <p class="text-xs text-neutral-500 mt-2 font-mono uppercase tracking-widest group-hover:text-white/80 transition-colors">Duplex • 88th Floor</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-12 md:gap-24 text-right">
+                            <div class="hidden md:block text-right">
+                                <span class="block text-xs text-neutral-500 uppercase tracking-widest mb-1">Area</span>
+                                <span class="text-xl font-light text-white">4,500 <span class="text-xs">sq ft</span></span>
+                            </div>
+                            <div class="flex items-center gap-6">
+                                <span class="text-2xl md:text-3xl font-light text-white">$12.5M</span>
+                                <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 bg-white text-black">
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Row 2 -->
+                <a href="residences.html" class="residence-row group relative border-t border-white/20 py-10 transition-all duration-500 hover:pl-8 cursor-none" data-target="img-2">
+                    <div class="flex flex-col md:flex-row justify-between items-baseline gap-4 md:gap-0">
+                        <div class="flex items-baseline gap-8 md:gap-16">
+                            <span class="text-xs font-mono text-neutral-500 group-hover:text-white transition-colors">02</span>
+                            <div>
+                                <h3 class="serif text-4xl md:text-6xl text-white group-hover:italic transition-all duration-300">Sky Villa</h3>
+                                <p class="text-xs text-neutral-500 mt-2 font-mono uppercase tracking-widest group-hover:text-white/80 transition-colors">Triplex • 54th Floor</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-12 md:gap-24 text-right">
+                            <div class="hidden md:block text-right">
+                                <span class="block text-xs text-neutral-500 uppercase tracking-widest mb-1">Area</span>
+                                <span class="text-xl font-light text-white">3,200 <span class="text-xs">sq ft</span></span>
+                            </div>
+                            <div class="flex items-center gap-6">
+                                <span class="text-2xl md:text-3xl font-light text-white">$8.9M</span>
+                                <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 bg-white text-black">
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Row 3 -->
+                <a href="residences.html" class="residence-row group relative border-t border-white/20 py-10 transition-all duration-500 hover:pl-8 cursor-none" data-target="img-3">
+                    <div class="flex flex-col md:flex-row justify-between items-baseline gap-4 md:gap-0">
+                        <div class="flex items-baseline gap-8 md:gap-16">
+                            <span class="text-xs font-mono text-neutral-500 group-hover:text-white transition-colors">03</span>
+                            <div>
+                                <h3 class="serif text-4xl md:text-6xl text-white group-hover:italic transition-all duration-300">Garden Loft</h3>
+                                <p class="text-xs text-neutral-500 mt-2 font-mono uppercase tracking-widest group-hover:text-white/80 transition-colors">Terrace • 12th Floor</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-12 md:gap-24 text-right">
+                            <div class="hidden md:block text-right">
+                                <span class="block text-xs text-neutral-500 uppercase tracking-widest mb-1">Area</span>
+                                <span class="text-xl font-light text-white">2,800 <span class="text-xs">sq ft</span></span>
+                            </div>
+                            <div class="flex items-center gap-6">
+                                <span class="text-2xl md:text-3xl font-light text-white">$4.2M</span>
+                                <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 bg-white text-black">
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Row 4 - COMMENTED OUT -->
+                <!--
+                <a href="residences.html" class="residence-row group relative border-t border-white/20 py-10 transition-all duration-500 hover:pl-8 cursor-none" data-target="img-4">
+                    <div class="flex flex-col md:flex-row justify-between items-baseline gap-4 md:gap-0">
+                        <div class="flex items-baseline gap-8 md:gap-16">
+                            <span class="text-xs font-mono text-neutral-500 group-hover:text-white transition-colors">04</span>
+                            <div>
+                                <h3 class="serif text-4xl md:text-6xl text-neutral-500 group-hover:text-white group-hover:italic transition-all duration-300">The Atelier</h3>
+                                <p class="text-xs text-neutral-600 mt-2 font-mono uppercase tracking-widest group-hover:text-white/80 transition-colors">Studio • 08th Floor</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-12 md:gap-24 text-right">
+                            <div class="hidden md:block text-right">
+                                <span class="block text-xs text-neutral-500 uppercase tracking-widest mb-1">Area</span>
+                                <span class="text-xl font-light text-neutral-500">1,900 <span class="text-xs">sq ft</span></span>
+                            </div>
+                            <div class="flex items-center gap-6">
+                                <span class="text-2xl md:text-3xl font-light text-neutral-500">Reserved</span>
+                                <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 bg-neutral-800 text-white">
+                                    <i data-lucide="lock" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                -->
+
+                <!-- Row 5 - COMMENTED OUT -->
+                <!--
+                <a href="residences.html" class="residence-row group relative border-t border-white/20 py-10 transition-all duration-500 hover:pl-8 cursor-none" data-target="img-5">
+                    <div class="flex flex-col md:flex-row justify-between items-baseline gap-4 md:gap-0">
+                        <div class="flex items-baseline gap-8 md:gap-16">
+                            <span class="text-xs font-mono text-neutral-500 group-hover:text-white transition-colors">05</span>
+                            <div>
+                                <h3 class="serif text-4xl md:text-6xl text-white group-hover:italic transition-all duration-300">East Wing</h3>
+                                <p class="text-xs text-neutral-500 mt-2 font-mono uppercase tracking-widest group-hover:text-white/80 transition-colors">3 Bed • 22nd Floor</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-12 md:gap-24 text-right">
+                            <div class="hidden md:block text-right">
+                                <span class="block text-xs text-neutral-500 uppercase tracking-widest mb-1">Area</span>
+                                <span class="text-xl font-light text-white">3,100 <span class="text-xs">sq ft</span></span>
+                            </div>
+                            <div class="flex items-center gap-6">
+                                <span class="text-2xl md:text-3xl font-light text-white">$6.8M</span>
+                                <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 bg-white text-black">
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                -->
+
+                <!-- Row 6 - COMMENTED OUT -->
+                <!--
+                <a href="residences.html" class="residence-row group relative border-t border-b border-white/20 py-10 transition-all duration-500 hover:pl-8 cursor-none" data-target="img-6">
+                    <div class="flex flex-col md:flex-row justify-between items-baseline gap-4 md:gap-0">
+                        <div class="flex items-baseline gap-8 md:gap-16">
+                            <span class="text-xs font-mono text-neutral-500 group-hover:text-white transition-colors">06</span>
+                            <div>
+                                <h3 class="serif text-4xl md:text-6xl text-white group-hover:italic transition-all duration-300">Penthouse Tower</h3>
+                                <p class="text-xs text-neutral-500 mt-2 font-mono uppercase tracking-widest group-hover:text-white/80 transition-colors">Penthouse • 90th Floor</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-12 md:gap-24 text-right">
+                            <div class="hidden md:block text-right">
+                                <span class="block text-xs text-neutral-500 uppercase tracking-widest mb-1">Area</span>
+                                <span class="text-xl font-light text-white">5,200 <span class="text-xs">sq ft</span></span>
+                            </div>
+                            <div class="flex items-center gap-6">
+                                <span class="text-2xl md:text-3xl font-light text-white">$18.5M</span>
+                                <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 bg-white text-black">
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                -->
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="relative py-32 bg-[#050505] text-white overflow-hidden vision-section">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="vision-content">
+                    <span class="text-xs font-semibold tracking-[0.3em] uppercase text-neutral-500 mb-6 block">The Vision</span>
+                    <h2 class="serif text-5xl md:text-7xl leading-[1.1] mb-8">
+                        Architecture that <span class="italic text-neutral-500">breathes</span> life into the skyline.
+                    </h2>
+                </div>
+                <div class="vision-text">
+                    <p class="text-neutral-400 text-lg leading-relaxed mb-8">
+                        Real Palace isn't just a residence; it's a statement. A convergence of light, space, and uncompromising luxury. Designed for those who seek not just a home, but a legacy.
+                    </p>
+                    <p class="text-neutral-400 text-lg leading-relaxed">
+                        Every angle, every material, every shadow is calculated to create an atmosphere of serene power. This is where the city meets the sky.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-px bg-white/5"></div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section class="relative py-32 bg-[#030303] text-white">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="mb-24 text-center">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-neutral-500 mb-4 block">Concierge & Amenities</span>
+                <h2 class="serif text-5xl md:text-6xl">Unparalleled Service</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/10 border border-white/10 amenities-grid">
+                <!-- Item 1 -->
+                <div class="bg-[#030303] p-12 group hover:bg-neutral-900 transition-colors duration-500 amenity-card">
+                    <i data-lucide="concierge-bell" class="w-8 h-8 text-white mb-6 opacity-70 group-hover:opacity-100 transition-opacity"></i>
+                    <h3 class="text-xl serif italic mb-4">24/7 White Glove</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed">Dedicated concierge team available around the clock for your every need.</p>
+                </div>
+                <!-- Item 2 -->
+                <div class="bg-[#030303] p-12 group hover:bg-neutral-900 transition-colors duration-500 amenity-card">
+                    <i data-lucide="waves" class="w-8 h-8 text-white mb-6 opacity-70 group-hover:opacity-100 transition-opacity"></i>
+                    <h3 class="text-xl serif italic mb-4">Sky Spa & Wellness</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed">Private treatment rooms, infinity pool, and state-of-the-art fitness center.</p>
+                </div>
+                <!-- Item 3 -->
+                <div class="bg-[#030303] p-12 group hover:bg-neutral-900 transition-colors duration-500 amenity-card">
+                    <i data-lucide="glass-water" class="w-8 h-8 text-white mb-6 opacity-70 group-hover:opacity-100 transition-opacity"></i>
+                    <h3 class="text-xl serif italic mb-4">Private Lounge</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed">Exclusive residents-only lounge and wine cellar with city views.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Interlude -->
+    <section class="relative h-[80vh] w-full overflow-hidden flex items-center justify-center">
+        <div class="absolute inset-0 bg-[#040404]">
+             <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2670&auto=format&fit=crop" class="w-full h-full object-cover opacity-50 parallax-img-2" alt="Interior">
+        </div>
+        <div class="relative z-10 text-center">
+             <h2 class="serif text-6xl md:text-9xl text-white   opacity-80 italic timeless-heading">Timeless.</h2>
+        </div>
+    </section>
+
+    <!-- Detailed Footer -->
+    <footer class="bg-black relative pt-32 pb-12 px-6 md:px-12 border-t border-neutral-900">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-24">
+                <div>
+                    <h2 class="serif italic text-5xl md:text-7xl text-white mb-8">Real Palace.</h2>
+                    <form class="flex border-b border-white/20 pb-4 max-w-md group focus-within:border-white transition-colors">
+                        <input type="email" placeholder="JOIN THE WAITING LIST" class="bg-transparent text-xs tracking-widest uppercase w-full outline-none text-white placeholder-neutral-600">
+                        <button class="text-white hover:text-neutral-400"><i data-lucide="arrow-right" class="w-5 h-5"></i></button>
+                    </form>
+                </div>
+                <div class="flex justify-between md:justify-end gap-16 md:gap-32">
+                    <div>
+                        <h4 class="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-6">Socials</h4>
+                        <ul class="space-y-4">
+                            <li><a href="#" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">Instagram</a></li>
+                            <li><a href="#" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">Twitter</a></li>
+                            <li><a href="#" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">LinkedIn</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-6">Legal</h4>
+                        <ul class="space-y-4">
+                            <li><a href="#" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">Terms</a></li>
+                            <li><a href="#" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">Privacy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex justify-between items-center text-[10px] text-neutral-600 uppercase tracking-widest">
+                <span>© 2024 Real Palace. All Rights Reserved.</span>
+                <span class="hidden md:inline">Designed by Senior Creative</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>

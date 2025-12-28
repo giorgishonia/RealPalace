@@ -1,0 +1,254 @@
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Details | Real Palace</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Data Source -->
+    <script src="js/data.js"></script>
+</head>
+<body class="antialiased selection:bg-white selection:text-black bg-[#030303]">
+
+    <div class="noise-overlay"></div>
+
+    <!-- Custom Cursor -->
+    <div id="cursor">
+        <div class="cursor-dot"></div>
+        <div class="cursor-circle"></div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay">
+        <div class="flex flex-col items-center text-center">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="residences.html" class="mobile-nav-link">Residences</a>
+            <a href="concierge.html" class="mobile-nav-link">Concierge</a>
+            <a href="vision.html" class="mobile-nav-link">Vision</a>
+            <a href="inquire.html" class="mobile-nav-link">Inquire</a>
+        </div>
+        <div class="mobile-nav-footer text-center">
+            <span class="block text-neutral-500 text-xs uppercase tracking-widest mb-2">Real Palace</span>
+            <span class="block text-white text-sm">New York, NY</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-6 md:px-12 flex justify-between items-center   text-white" id="navbar">
+        <div class="logo-trigger cursor-pointer group">
+            <a href="index.html" class="font-bold tracking-tighter text-xl group-hover:opacity-70 transition-opacity duration-300">REAL PALACE.</a>
+        </div>
+        <div class="hidden md:flex gap-16 items-center">
+            <a href="residences.html" class="text-[10px] font-semibold tracking-[0.2em] uppercase hover:text-neutral-400 transition-colors">Residences</a>
+            <a href="concierge.html" class="text-[10px] font-semibold tracking-[0.2em] uppercase hover:text-neutral-400 transition-colors">Concierge</a>
+            <a href="vision.html" class="text-[10px] font-semibold tracking-[0.2em] uppercase hover:text-neutral-400 transition-colors">Vision</a>
+        </div>
+        <div class="flex items-center gap-6">
+            <a href="inquire.html" class="menu-btn group hidden md:flex items-center gap-3">
+                <span class="text-[10px] font-semibold tracking-[0.2em] uppercase group-hover:text-neutral-400 transition-colors">Inquire</span>
+                <div class="w-2 h-2 rounded-full bg-white group-hover:scale-150 transition-transform duration-300"></div>
+            </a>
+            
+             <!-- Hamburger Button (Mobile Only) -->
+             <div class="hamburger-btn md:hidden">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="unit-content" class="pt-32 pb-20 px-6 md:px-12 min-h-screen opacity-0 transition-opacity duration-1000">
+        <div class="max-w-screen-2xl mx-auto">
+            
+            <!-- Breadcrumb -->
+            <a href="residences.html" class="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest text-neutral-500 hover:text-white transition-colors mb-12 group">
+                <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i> Back to Collection
+            </a>
+
+            <!-- Header -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-16 items-end">
+                <div>
+                    <span class="block text-xs font-mono text-neutral-500 mb-4" id="unit-floor"></span>
+                    <h1 class="serif text-5xl md:text-8xl text-white mb-6" id="unit-name"></h1>
+                    <span class="inline-block px-4 py-2 border border-white/20 rounded-full text-xs uppercase tracking-widest text-white" id="unit-status"></span>
+                </div>
+                <div class="text-right flex flex-col items-end">
+                    <span class="text-3xl md:text-5xl font-light text-white mb-2" id="unit-price"></span>
+                    <span class="text-neutral-500 text-sm">Estimated Monthly: <span class="text-neutral-300" id="unit-monthly"></span></span>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="w-full h-[60vh] md:h-[80vh] overflow-hidden mb-24 relative group">
+                <img id="unit-hero-img" src="" class="w-full h-full object-cover transition-transform duration-[2s] ease-out hover:scale-105" alt="Unit View">
+            </div>
+
+            <!-- Details Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-16 mb-32 border-t border-white/10 pt-16">
+                <!-- Description -->
+                <div class="md:col-span-7">
+                    <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white mb-8">Description</h3>
+                    <p class="text-xl md:text-2xl text-neutral-300 font-light leading-relaxed serif" id="unit-desc"></p>
+                </div>
+                
+                <!-- Stats -->
+                <div class="md:col-span-5 grid grid-cols-2 gap-y-12">
+                    <div>
+                        <span class="block text-[10px] uppercase tracking-widest text-neutral-500 mb-2">Area</span>
+                        <span class="text-3xl text-white serif" id="unit-area"></span> <span class="text-sm text-neutral-500">sq ft</span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] uppercase tracking-widest text-neutral-500 mb-2">Type</span>
+                        <span class="text-3xl text-white serif" id="unit-type"></span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] uppercase tracking-widest text-neutral-500 mb-2">Bedrooms</span>
+                        <span class="text-3xl text-white serif" id="unit-beds"></span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] uppercase tracking-widest text-neutral-500 mb-2">Bathrooms</span>
+                        <span class="text-3xl text-white serif" id="unit-baths"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="mb-32">
+                <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white mb-12">Key Features</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-px bg-white/10 border border-white/10" id="unit-features">
+                    <!-- Features injected here -->
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="bg-white/5 p-12 md:p-24 text-center">
+                <h2 class="serif text-4xl md:text-6xl text-white mb-8">Make it yours.</h2>
+                <a href="inquire.html" class="inline-block bg-white text-black px-12 py-4 uppercase tracking-[0.2em] text-xs font-bold hover:bg-neutral-200 transition-colors">
+                    Inquire for this unit
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Detailed Footer -->
+    <footer class="bg-black relative pt-32 pb-12 px-6 md:px-12 border-t border-neutral-900">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-24">
+                <div>
+                    <h2 class="serif italic text-5xl md:text-7xl text-white mb-8">Real Palace.</h2>
+                    <form class="flex border-b border-white/20 pb-4 max-w-md group focus-within:border-white transition-colors">
+                        <input type="email" placeholder="JOIN THE WAITING LIST" class="bg-transparent text-xs tracking-widest uppercase w-full outline-none text-white placeholder-neutral-600">
+                        <button class="text-white hover:text-neutral-400"><i data-lucide="arrow-right" class="w-5 h-5"></i></button>
+                    </form>
+                </div>
+                <div class="flex justify-between md:justify-end gap-16 md:gap-32">
+                    <div>
+                        <h4 class="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-6">Socials</h4>
+                        <ul class="space-y-4">
+                            <li><a href="#" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">Instagram</a></li>
+                            <li><a href="#" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">Twitter</a></li>
+                            <li><a href="#" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">LinkedIn</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-6">Legal</h4>
+                        <ul class="space-y-4">
+                            <li><a href="#" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">Terms</a></li>
+                            <li><a href="#" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">Privacy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex justify-between items-center text-[10px] text-neutral-600 uppercase tracking-widest">
+                <span>© 2024 Real Palace. All Rights Reserved.</span>
+                <span class="hidden md:inline">Designed by Senior Creative</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script>
+        // Dynamic Routing Logic (Vanilla JS Router)
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const unitId = params.get('id');
+            const unit = units[unitId];
+
+            if (unit) {
+                // Populate Data
+                document.title = `${unit.name} | Real Palace`;
+                document.getElementById('unit-name').textContent = unit.name;
+                document.getElementById('unit-floor').textContent = unit.floor;
+                document.getElementById('unit-status').textContent = unit.status;
+                document.getElementById('unit-price').textContent = unit.price;
+                document.getElementById('unit-hero-img').src = unit.images[0];
+                document.getElementById('unit-desc').textContent = unit.description;
+                document.getElementById('unit-area').textContent = unit.area;
+                document.getElementById('unit-type').textContent = unit.type;
+                document.getElementById('unit-beds').textContent = unit.beds;
+                document.getElementById('unit-baths').textContent = unit.baths;
+                
+                // Calculate estimated monthly (Mock calc)
+                if(unit.price !== 'Reserved') {
+                    const priceNum = parseFloat(unit.price.replace(/[^0-9.]/g, '')) * 1000000;
+                    const monthly = (priceNum * 0.005).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+                    document.getElementById('unit-monthly').textContent = monthly + " / mo";
+                } else {
+                    document.getElementById('unit-monthly').textContent = "N/A";
+                }
+
+                // Features
+                const featuresContainer = document.getElementById('unit-features');
+                unit.features.forEach(feature => {
+                    const div = document.createElement('div');
+                    div.className = 'bg-[#030303] p-8 md:p-12 flex flex-col justify-center items-center text-center group hover:bg-neutral-900 transition-colors';
+                    div.innerHTML = `
+                        <i data-lucide="check-circle-2" class="w-6 h-6 text-white mb-4 opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                        <span class="serif text-xl text-white italic">${feature}</span>
+                    `;
+                    featuresContainer.appendChild(div);
+                });
+                
+                lucide.createIcons();
+                
+                // Reveal Content
+                document.getElementById('unit-content').classList.remove('opacity-0');
+
+                // Update inquiry link to pre-fill
+                // (In a real app, we'd pass this via URL params to inquiry page too)
+
+            } else {
+                // Handle 404
+                document.querySelector('main').innerHTML = `
+                    <div class="h-[50vh] flex flex-col items-center justify-center text-center">
+                        <h1 class="text-4xl text-white mb-4">Unit Not Found</h1>
+                        <a href="residences.html" class="text-white underline">Return to Collection</a>
+                    </div>
+                `;
+                document.getElementById('unit-content').classList.remove('opacity-0');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision | Real Palace</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="antialiased selection:bg-white selection:text-black">
+
+    <div class="noise-overlay"></div>
+
+    <!-- Custom Cursor -->
+    <div id="cursor">
+        <div class="cursor-dot"></div>
+        <div class="cursor-circle"></div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay">
+        <div class="flex flex-col items-center text-center">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="residences.html" class="mobile-nav-link">Residences</a>
+            <a href="concierge.html" class="mobile-nav-link">Concierge</a>
+            <a href="vision.html" class="mobile-nav-link">Vision</a>
+            <a href="inquire.html" class="mobile-nav-link">Inquire</a>
+        </div>
+        <div class="mobile-nav-footer text-center">
+            <span class="block text-neutral-500 text-xs uppercase tracking-widest mb-2">Real Palace</span>
+            <span class="block text-white text-sm">New York, NY</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-6 md:px-12 flex justify-between items-center   text-white" id="navbar">
+        <div class="logo-trigger cursor-pointer group">
+            <a href="index.html" class="font-bold tracking-tighter text-xl group-hover:opacity-70 transition-opacity duration-300">REAL PALACE.</a>
+        </div>
+        <div class="hidden md:flex gap-16 items-center">
+            <a href="residences.html" class="text-[10px] font-semibold tracking-[0.2em] uppercase hover:text-neutral-400 transition-colors">Residences</a>
+            <a href="concierge.html" class="text-[10px] font-semibold tracking-[0.2em] uppercase hover:text-neutral-400 transition-colors">Concierge</a>
+            <a href="vision.html" class="text-[10px] font-semibold tracking-[0.2em] uppercase text-neutral-400 cursor-default">Vision</a>
+        </div>
+        <div class="flex items-center gap-6">
+            <a href="inquire.html" class="menu-btn group hidden md:flex items-center gap-3">
+                <span class="text-[10px] font-semibold tracking-[0.2em] uppercase group-hover:text-neutral-400 transition-colors">Inquire</span>
+                <div class="w-2 h-2 rounded-full bg-white group-hover:scale-150 transition-transform duration-300"></div>
+            </a>
+            
+             <!-- Hamburger Button (Mobile Only) -->
+             <div class="hamburger-btn md:hidden">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="pt-40 pb-20 px-6 md:px-12 bg-[#030303] min-h-screen">
+        <div class="max-w-screen-xl mx-auto">
+            
+            <section class="mb-32">
+                <span class="block text-xs font-semibold tracking-[0.3em] uppercase text-neutral-500 mb-8">The Philosophy</span>
+                <h1 class="serif text-5xl md:text-8xl text-white leading-[1.1] mb-12">
+                    We don't build buildings.<br>
+                    <span class="italic text-neutral-500">We sculpt legacies.</span>
+                </h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                    <p class="text-lg text-neutral-400 leading-relaxed">
+                        Real Palace was born from a desire to transcend the ordinary. In a world of cookie-cutter developments, we stand for the bespoke, the enduring, and the magnificent. Our approach is rooted in the belief that architecture shapes the human experience.
+                    </p>
+                    <p class="text-lg text-neutral-400 leading-relaxed">
+                        Every project we undertake is a dialogue between the site, the city, and the sky. We collaborate with the world's most visionary architects and designers to create spaces that are not just places to live, but works of art to inhabit.
+                    </p>
+                </div>
+            </section>
+
+            <div class="w-full h-[80vh] mb-32 relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2670&auto=format&fit=crop" class="w-full h-full object-cover grayscale opacity-70 hover:scale-105 transition-transform duration-[2s]" alt="Skyscraper">
+            </div>
+
+            <section class="mb-32">
+                 <div class="grid grid-cols-1 md:grid-cols-12 gap-16 items-start">
+                    <div class="md:col-span-4">
+                         <span class="block text-xs font-semibold tracking-[0.3em] uppercase text-neutral-500 mb-8">Design Principles</span>
+                    </div>
+                    <div class="md:col-span-8">
+                        <div class="space-y-16">
+                            <div class="border-t border-white/10 pt-8">
+                                <h3 class="serif text-4xl text-white mb-4">Timelessness</h3>
+                                <p class="text-neutral-400 max-w-md">We avoid fleeting trends. Our materials—stone, glass, bronze—are chosen for their ability to age gracefully and tell a story over decades.</p>
+                            </div>
+                            <div class="border-t border-white/10 pt-8">
+                                <h3 class="serif text-4xl text-white mb-4">Harmony</h3>
+                                <p class="text-neutral-400 max-w-md">Seamless flow between indoor and outdoor spaces. Light is our primary building material, sculpted to create mood and atmosphere.</p>
+                            </div>
+                            <div class="border-t border-white/10 pt-8">
+                                <h3 class="serif text-4xl text-white mb-4">Craftsmanship</h3>
+                                <p class="text-neutral-400 max-w-md">Obsessive attention to detail. From the door handles to the joinery, everything is custom-designed and hand-finished.</p>
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Detailed Footer -->
+    <footer class="bg-black relative pt-32 pb-12 px-6 md:px-12 border-t border-neutral-900">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-24">
+                <div>
+                    <h2 class="serif italic text-5xl md:text-7xl text-white mb-8">Real Palace.</h2>
+                    <form class="flex border-b border-white/20 pb-4 max-w-md group focus-within:border-white transition-colors">
+                        <input type="email" placeholder="JOIN THE WAITING LIST" class="bg-transparent text-xs tracking-widest uppercase w-full outline-none text-white placeholder-neutral-600">
+                        <button class="text-white hover:text-neutral-400"><i data-lucide="arrow-right" class="w-5 h-5"></i></button>
+                    </form>
+                </div>
+                <div class="flex justify-between md:justify-end gap-16 md:gap-32">
+                    <div>
+                        <h4 class="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-6">Socials</h4>
+                        <ul class="space-y-4">
+                            <li><a href="#" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">Instagram</a></li>
+                            <li><a href="#" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">Twitter</a></li>
+                            <li><a href="#" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">LinkedIn</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-6">Legal</h4>
+                        <ul class="space-y-4">
+                            <li><a href="#" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">Terms</a></li>
+                            <li><a href="#" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors">Privacy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex justify-between items-center text-[10px] text-neutral-600 uppercase tracking-widest">
+                <span>© 2024 Real Palace. All Rights Reserved.</span>
+                <span class="hidden md:inline">Designed by Senior Creative</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>
